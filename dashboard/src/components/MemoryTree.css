@@ -1,0 +1,320 @@
+.memory-tree {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+/* 工具栏 */
+.tree-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.tree-search {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--bg-primary, #ffffff);
+  color: var(--text-primary, #1f2937);
+}
+
+.tree-search:focus {
+  outline: none;
+  border-color: var(--primary, #3b82f6);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.tree-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 树容器 */
+.tree-container {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 8px;
+  background: var(--bg-primary, #ffffff);
+  min-height: 400px;
+}
+
+.tree-nodes {
+  padding: 16px;
+}
+
+/* 树节点 */
+.tree-node {
+  margin-bottom: 4px;
+}
+
+.node-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.node-row:hover {
+  background: var(--bg-secondary, #f9fafb);
+}
+
+.node-row.selected {
+  background: var(--primary-light, #dbeafe);
+  border: 1px solid var(--primary, #3b82f6);
+}
+
+.node-row.has-children {
+  font-weight: 600;
+}
+
+.node-toggle {
+  font-size: 10px;
+  color: var(--text-secondary, #6b7280);
+  transition: transform 0.2s ease;
+  width: 16px;
+  text-align: center;
+}
+
+.node-toggle.expanded {
+  transform: rotate(90deg);
+}
+
+.node-spacer {
+  width: 16px;
+}
+
+.node-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.node-label {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-primary, #1f2937);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.node-count {
+  font-size: 11px;
+  color: var(--text-secondary, #6b7280);
+  background: var(--bg-secondary, #f9fafb);
+  padding: 2px 8px;
+  border-radius: 10px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.node-status {
+  font-size: 12px;
+  width: 16px;
+  text-align: center;
+}
+
+.node-status.active {
+  color: #10b981;
+}
+
+.node-status.candidate {
+  color: #f59e0b;
+}
+
+.node-status.rejected {
+  color: #ef4444;
+}
+
+/* 子节点 */
+.node-children {
+  margin-left: 8px;
+  border-left: 2px solid var(--border-color, #e5e7eb);
+  padding-left: 8px;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 节点详情 */
+.node-detail {
+  padding: 16px;
+  background: var(--bg-secondary, #f9fafb);
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.detail-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: var(--bg-tertiary, #f3f4f6);
+  border-radius: 4px;
+  font-size: 16px;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-close:hover {
+  background: var(--border-color, #e5e7eb);
+  color: var(--text-primary, #1f2937);
+}
+
+.detail-subject {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary, #1f2937);
+  margin: 0 0 8px 0;
+}
+
+.detail-content {
+  font-size: 14px;
+  color: var(--text-secondary, #6b7280);
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+  white-space: pre-wrap;
+}
+
+.detail-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+}
+
+.status-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.candidate {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* 空状态 */
+.tree-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  color: var(--text-secondary, #6b7280);
+  gap: 12px;
+}
+
+.empty-icon {
+  font-size: 48px;
+}
+
+.tree-empty p {
+  font-size: 16px;
+  margin: 0;
+}
+
+.empty-hint {
+  font-size: 13px;
+  color: var(--text-tertiary, #9ca3af);
+}
+
+.tree-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* 按钮 */
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn-secondary {
+  background: var(--bg-secondary, #f9fafb);
+  color: var(--text-primary, #1f2937);
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-tertiary, #f3f4f6);
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .tree-toolbar {
+    flex-direction: column;
+  }
+
+  .tree-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .node-label {
+    font-size: 13px;
+  }
+}

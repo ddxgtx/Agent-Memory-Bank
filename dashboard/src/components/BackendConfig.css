@@ -1,0 +1,38 @@
+.backend-config {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.config-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-secondary, #f9fafb);
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.config-label {
+  font-size: 13px;
+  color: var(--text-secondary, #6b7280);
+  font-weight: 500;
+}
+
+.config-value {
+  font-size: 13px;
+  color: var(--text-primary, #1f2937);
+  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+  background: var(--bg-primary, #ffffff);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.config-loading {
+  color: var(--text-secondary, #6b7280);
+  font-size: 14px;
+  padding: 12px 0;
+  text-align: center;
+}
